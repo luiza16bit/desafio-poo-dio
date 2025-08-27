@@ -1,3 +1,4 @@
+import br.com.dio.desafio.dominio.Conteudo;
 import br.com.dio.desafio.dominio.Curso;
 import br.com.dio.desafio.dominio.Mentoria;
 
@@ -15,21 +16,36 @@ public class Main {
         curso2.setDescricao("descriçao curso js");
         curso2.setCargaHoraria(4);
 
+        Conteudo conteudo = new Curso();
+        Conteudo conteudo1;
+        conteudo1 = new Mentoria() {
+            @Override
+            public double calcularXp() {
+                return 0;
+            }
+        };
+        {
 
-        Mentoria mentoria = new Mentoria();
-        mentoria.setTitulo("mentoria de java");
-        mentoria.setDescricao("descriçao mentoria");
-        mentoria.setData(LocalDate.now());
+
+            Mentoria mentoria = new Mentoria() {
+                @Override
+                public double calcularXp() {
+                    return XP_PADRAO + 20d;
+                }
+            };
+            mentoria.setTitulo("mentoria de java");
+            mentoria.setDescricao("descriçao mentoria");
+            mentoria.setData(LocalDate.now());
 
 
+            System.out.println(curso);
+            System.out.println(curso2);
+            System.out.println(mentoria);
 
 
+        }
 
-        System.out.println(curso);
-        System.out.println(curso2);
-        System.out.println(mentoria);
 
     }
 
-
-}
+    
